@@ -50,9 +50,15 @@ export function openEndpoint(
     const page = window.open("about:blank", "_blank");
     openWebEndpointThroughTermix(Number(host.id), endpoint.id)
       .then((url) => {
-        if (!page) return;
-        page.opener = null;
-        page.location.replace(url);
+        if (page) {
+          page.opener = null;
+          page.location.replace(url);
+          return;
+        }
+        // In a sandboxed plugin frame, window.open("about:blank") returns null;
+        // calling window.open with the http(s) URL lets the frame shim hand it
+        // to the shell to open in a new tab.
+        window.open(url, "_blank", "noopener,noreferrer");
       })
       .catch((error: unknown) => {
         page?.close();
