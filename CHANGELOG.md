@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1
+
+### Fixed
+
+- Open Through Termix endpoints in a new tab from the plugin page
+- Check endpoint status on Windows OpenSSH hosts
+
 ## 1.3.0
 
 ### Added
