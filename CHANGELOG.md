@@ -2,6 +2,10 @@
 
 ## 1.3.1
 
+### Fixed
+
+- Open Through Termix endpoints in a new tab from the plugin page
+
 ## 1.3.0
 
 ### Added
