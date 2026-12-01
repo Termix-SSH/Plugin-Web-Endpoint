@@ -21,6 +21,7 @@ const endpoint: WebEndpoint = {
   scheme: "https",
   port: 8006,
   access: "termix",
+  render: "external",
 };
 
 describe("openEndpoint (Through Termix)", () => {
